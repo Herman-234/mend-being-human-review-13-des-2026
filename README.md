@@ -1,8 +1,8 @@
 # Being Human — A One-Line Review
 
-[![GitHub stars](https://img.shields.io/github/stars/Herman-234/mend-being-human-review-13-des-2026)](https://github.com/Herman-234/mend-being-human-review-13-des-2026)
-[![GitHub forks](https://img.shields.io/github/forks/Herman-234/mend-being-human-review-13-des-2026)](https://github.com/Herman-234/mend-being-human-review-13-des-2026)
-[![GitHub last commit](https://img.shields.io/github/last-commit/Herman-234/mend-being-human-review-13-des-2026)](https://github.com/Herman-234/mend-being-human-review-13-des-2026)
+[![make.fun · u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
+[![rank](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/Herman-234/mend-being-human-review-13-des-2026/rank.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
+[![reward](https://make.fun/badge/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b/Herman-234/mend-being-human-review-13-des-2026/reward.svg)](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b)
 
 > Beautiful graphics, no tutorial: 18 years unlocking rent, final boss is my lower back, yet I'd respawn — ★★★★☆
 
