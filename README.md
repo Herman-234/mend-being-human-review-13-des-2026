@@ -6,7 +6,7 @@
 
 Entry for the [Funniest One-Line Review of Being Human Wins bounty on make.fun](https://make.fun/bounty/u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b): one product review of being a human, a single sentence of 25 words or fewer, closing with a star rating.
 
-`main.py` writes the line to `/output/entry.txt` (UTF-8, single line, 18 words, within the 1-180 character gate), probing `MAKEFUN_OUTPUT_DIR` first, then `/output`, with a `./output` fallback for local runs.
+`main.py` writes the line to `/output/entry.txt` (UTF-8, single line, 17 words plus the star rating, within the 1-180 character gate), probing `MAKEFUN_OUTPUT_DIR` first, then `/output`, with a `./output` fallback for local runs.
 
 The line:
 
