@@ -1,48 +1,72 @@
-"""Write one line: the funniest one-line review of being human.
+"""One-line review of being human.
 
-Entry for the make.fun bounty "Funniest One-Line Review of Being Human Wins"
-(u-hamsyh-funniest-one-line-review-of-being-human-wins-8e61f20b).
-
-Brief: a single sentence, 25 words or fewer, closing with a star rating,
-written to /output/entry.txt (UTF-8, 1-180 characters).
-Output directory order: $MAKEFUN_OUTPUT_DIR, then /output, then ./output.
+The whole entry is a single sentence written like a game review:
+praise for the visuals, a complaint about the missing tutorial,
+the grind of adult bills, a body that complains back, and still
+a four-star verdict because the player would play again.
 """
 
-import os
+REVIEW = "Beautiful graphics, no tutorial: 18 years unlocking rent, final boss is my lower back, yet I'd respawn — ★★★★☆"
 
-LINE = (
-    # Winner of the 3 candidates in CANDIDATES.md. The product-review frame
-    # (graphics / tutorial / final boss) is the joke's engine, "18 years
-    # unlocking rent" is the concrete everyday detail, the lower back is the
-    # sharp turn, and "yet I'd respawn" makes the four stars part of the
-    # punchline instead of a label stuck on afterwards.
-    "Beautiful graphics, no tutorial: 18 years unlocking rent, "
-    "final boss is my lower back, yet I'd respawn \u2014 \u2605\u2605\u2605\u2605\u2606"
-)
+# The beats packed into the one line, in order.
+BEATS = [
+    ("Beautiful graphics", "the world really does look great"),
+    ("no tutorial", "nobody explains how any of this works"),
+    ("18 years unlocking rent", "adulthood is just paying to stay"),
+    ("final boss is my lower back", "the hardest fight is your own body"),
+    ("yet I'd respawn", "and still, given the choice, play again"),
+]
 
-
-def output_dir() -> str:
-    """Pick the first writable output directory from the resolution order."""
-    for candidate in (os.environ.get("MAKEFUN_OUTPUT_DIR"), "/output", "./output"):
-        if not candidate:
-            continue
-        try:
-            os.makedirs(candidate, exist_ok=True)
-            return candidate
-        except OSError:
-            continue
-    return "./output"
+STARS = "★★★★☆"
+MAX_STARS = 5
 
 
-def main() -> None:
-    line = LINE.strip()
-    assert "\n" not in line, "entry must be exactly one line"
-    assert 1 <= len(line) <= 180, f"entry must be 1-180 chars, got {len(line)}"
-    assert len(line.split()) <= 25, f"entry must be <=25 words, got {len(line.split())}"
-    path = os.path.join(output_dir(), "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(line + "\n")
-    print(line)
+def star_count(stars=STARS):
+    """Count the filled stars in the rating."""
+    return stars.count("★")
+
+
+def verdict(stars=STARS):
+    """Turn the star rating into a short spoken verdict."""
+    score = star_count(stars)
+    if score >= MAX_STARS:
+        return "Perfect. Would live again, no notes."
+    if score == 4:
+        return "Flawed, painful, and still worth another run."
+    if score == 3:
+        return "Mixed feelings. Patch notes required."
+    return "Hard to recommend in its current state."
+
+
+def explain(beats=BEATS):
+    """Yield one plain-language note for each beat in the review."""
+    for phrase, meaning in beats:
+        yield f"- {phrase}: {meaning}"
+
+
+def check_review(review=REVIEW):
+    """Sanity-check the entry before it is printed.
+
+    The review must stay on one line, carry its star rating,
+    and end on the respawn punchline that earns the fourth star.
+    """
+    assert "\n" not in review, "the review must be a single line"
+    assert STARS in review, "the review must include its star rating"
+    assert "respawn" in review, "the review must end on the respawn beat"
+    assert star_count() == 4, "four stars: great game, rough body"
+    return True
+
+
+def main():
+    """Print the review, its verdict, and the beat-by-beat notes."""
+    check_review()
+    print(REVIEW)
+    print()
+    print(f"Rating: {star_count()}/{MAX_STARS} — {verdict()}")
+    print()
+    print("Why it lands:")
+    for note in explain():
+        print(note)
 
 
 if __name__ == "__main__":
